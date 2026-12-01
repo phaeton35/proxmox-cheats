@@ -14,6 +14,8 @@
 
 **Для кого:** начинающие пользователи Proxmox, homelab-энтузиасты, системные администраторы, DevOps/SRE-инженеры, все, кто переезжает с VMware/Hyper-V. Актуально для **Proxmox VE 8.x и 9.x**.
 
+> 📅 Ревизия 2026-12: текущая ветка — **PVE 9.1** (выпущена 19.11.2025: база Debian 13.2, ядро 6.17, OCI-шаблоны LXC, fine-grained nested virtualization, улучшения SDN). ▸ PVE 8: ⚠️ EOL — ветка 8.4 получила последние security-фиксы в августе 2026, новых фиксов нет, путь только апгрейд 8→9. ▸ PVE 7: ⚠️ EOL: ветка вне поддержки, фиксов нет (в т.ч. безопасности; CVE вида CVE-2026-98432 закрываются только апгрейдом).
+
 ### Легенда
 
 | Значок | Значение |
@@ -234,6 +236,8 @@ pveam available --section system      # что можно скачать
 pveam download local debian-12-standard_12.7-1_amd64.tar.zst
 pveam list local                      # скачанные шаблоны
 ```
+
+> 🆕 (PVE 9.1): LXC-контейнеры поддерживают OCI-образы — Docker/OCI-образ можно запустить как контейнер без конвертации в шаблон.
 
 ### Жизненный цикл
 
@@ -841,6 +845,7 @@ qm set 100 -hostpci0 0000:01:00.0,pcie=1,x-vga=1   # 🟡 как основна�
 
 ```bash
 qm set 100 --cpu host              # тип CPU: host = как у хоста (нужен для GNS3/nested-virt)
+# 🆕 (PVE 9.1): fine-grained nested virtualization — флаги vmx/svm для nested включаются точечно
 qm set 100 --numa 1                # NUMA-топология для больших VM
 qm set 100 --balloon 1024          # ballooning: минимальная память в живую (1024 из 4096)
 qm set 100 --hotplug memory,disk,cpu,net   # горячее подключение ресурсов
